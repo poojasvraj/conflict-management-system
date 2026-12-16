@@ -77,10 +77,10 @@ public class JwtAuthenticationFilter
                 }
             }
 
-        } catch (RuntimeException ignored) {
-
-            SecurityContextHolder.clearContext();
-        }
+       } catch (RuntimeException e) {
+    e.printStackTrace();
+    SecurityContextHolder.clearContext();
+}
 
         filterChain.doFilter(request, response);
     }
