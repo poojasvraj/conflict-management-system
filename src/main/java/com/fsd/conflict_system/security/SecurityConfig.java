@@ -82,7 +82,7 @@ public CorsConfigurationSource corsConfigurationSource() {
 
     CorsConfiguration configuration = new CorsConfiguration();
 
-    configuration.setAllowedOrigins(List.of("https://conflict-management-frontend-d1ee7g9x0-my-project-3a8a.vercel.app/"));
+    configuration.setAllowedOrigins(List.of("https://conflict-management-frontend-d1ee7g9x0-my-project-3a8a.vercel.app"));
     configuration.setAllowedMethods(
         List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
     );
