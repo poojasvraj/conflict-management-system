@@ -35,14 +35,14 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,@Value("${allowed_origin}") String allowed_origin ) throws Exception {
 
         return http
 
                 .csrf(csrf -> csrf.disable())
               //  .cors(cors -> cors.configurationSource(corsConfigurationSource()))
               .cors(cors -> cors.configurationSource(
-    corsConfigurationSource("http://localhost:5173")
+    corsConfigurationSource(allowed_origin)
 ))
                 .formLogin(form -> form.disable())
 
@@ -86,7 +86,6 @@ public class SecurityConfig {
 public CorsConfigurationSource corsConfigurationSource( @Value("${allowed_origin}") String allowed_origin) {
 
     CorsConfiguration configuration = new CorsConfiguration();
-
     configuration.setAllowedOrigins(List.of(allowed_origin));
     configuration.setAllowedMethods(
         List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
